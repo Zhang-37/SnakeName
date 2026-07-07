@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🐍 贪吃蛇</h1>
+      <div class="header-actions">
+        <button id="settings-btn" class="icon-btn" aria-label="设置" title="设置">⚙</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-label">得分</span>
+        <span id="score" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">最高</span>
+        <span id="high-score" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">长度</span>
+        <span id="length" class="stat-value">3</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">等级</span>
+        <span id="level" class="stat-value">1</span>
+      </div>
+    </div>
+
+    <main class="game-area">
+      <canvas id="game-canvas" width="400" height="400"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-content">
+          <h2 id="overlay-title">准备开始</h2>
+          <p id="overlay-message">按空格键或点击开始游戏</p>
+          <p id="overlay-sub" class="overlay-sub hidden"></p>
+          <div id="countdown" class="countdown hidden"></div>
+          <button id="start-btn" class="btn">开始游戏</button>
+        </div>
+      </div>
+      <div id="score-popup" class="score-popup hidden">+1</div>
+    </main>
+
+    <footer class="controls">
+      <p class="hint">方向键 / WASD 控制 · 空格 暂停 · 滑动屏幕也可操作</p>
+      <div class="mobile-controls">
+        <button class="d-pad up" data-dir="up" aria-label="上">▲</button>
+        <div class="d-pad-row">
+          <button class="d-pad left" data-dir="left" aria-label="左">◀</button>
+          <button class="d-pad down" data-dir="down" aria-label="下">▼</button>
+          <button class="d-pad right" data-dir="right" aria-label="右">▶</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="settings-panel" class="settings-panel hidden">
+    <div class="settings-backdrop"></div>
+    <div class="settings-content">
+      <div class="settings-header">
+        <h2>游戏设置</h2>
+        <button id="settings-close" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <div class="settings-body">
+        <label class="setting-row">
+          <span class="setting-label">难度</span>
+          <select id="difficulty-select">
+            <option value="easy">简单</option>
+            <option value="normal" selected>普通</option>
+            <option value="hard">困难</option>
+          </select>
+        </label>
+        <label class="setting-row">
+          <span class="setting-label">穿墙模式</span>
+          <input type="checkbox" id="wrap-walls">
+        </label>
+        <label class="setting-row">
+          <span class="setting-label">音效</span>
+          <input type="checkbox" id="sound-enabled" checked>
+        </label>
+        <label class="setting-row">
+          <span class="setting-label">显示网格</span>
+          <input type="checkbox" id="show-grid" checked>
+        </label>
+      </div>
+      <p class="settings-note">设置将在下一局生效</p>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
